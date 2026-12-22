@@ -56,7 +56,7 @@ A magma that satisfies A and violates r also refutes B ⇒ s whenever the closur
 
 Each premise with an open law, up to duality. The conclusion is an irredundant set of its open laws, one that with the premise implies all of them; the number of open laws follows, and *weakest* names the conclusions of the list above. [`order3_open_implications.md`](order3_open_implications.md) gives all the open laws of each premise, numbered as here, and [`order3_open_implications.json`](order3_open_implications.json) all of them as data.
 
-The 24 entries marked † are the strongest: with the proved implications, they and their duals imply every open implication. They are the relative canonical basis of what is open. A proof of all of them would also finish the problem, but refuting one of them can leave implications with larger premises open.
+The 24 entries marked † are the relative canonical basis of what is open: with the proved implications, they and their duals imply every open implication. A proof of all of them would also finish the problem. Refuting one of them can leave implications with larger premises open, and with some of the entries proved and others refuted, implications between them can stay open.
 
 The headings are laws from which the ETP refuted some implications with an infinite magma built for the law: the Asterix construction for E65, greedy constructions for E118 and E124, and constructions written by hand for E63 and E73 (`Asterix.lean`, `Generated/Greedy` and `ManuallyProved` in the ETP). A premise is under the first heading whose laws its closure contains; a note names the laws of the headings in its closure that it does not show.
 
