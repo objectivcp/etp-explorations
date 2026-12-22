@@ -135,7 +135,7 @@ For 22 of the 24 entries marked †, each law of the conclusion, with the premis
 
 - **Classes.** The 3,867 classes of conjunctions that Pace Nielsen [computed](https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/Conjunctions.20of.20rules.20with.20three.20or.20fewer.20operations/near/607431148) are exactly the 3,867 sets of laws closed under the proved implications here, computed independently.
 - **Open implications.** The exploration had left 2,870 open, with 155 premises (80 up to duality), each of them one of those classes. 22 of the magmas posted in the topic refute 852 of them and settle 51 premises. The topic [finished the finite case](https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/Conjunctions.20of.20rules.20with.20three.20or.20fewer.20operations/near/631132092) on 13 October 2026.
-- **Consistency.** None of the 95 tables posted in the topic violates a proved implication.
+- **Consistency.** None of the 93 tables posted in the topic violates a proved implication.
 
 The magmas used, each checked here by brute force on all 149 laws. The posts say how they were found, many of them with Mace4, ChatGPT, Aristotle or Claude.
 
@@ -168,7 +168,7 @@ Z18, Z19, Z20, Z21 and Z22 are built and checked by `data/order3/large_magmas.py
 
 ## Number of theories
 
-A theory here is a set of these laws that is exactly the set of the 149 laws some magma satisfies. Of the 3,867 closed sets, 3,763 are known to be theories: every law outside the set fails in a known magma satisfying the set. The other 104 are the closures of the open premises, so the number of theories is between 3,763 and 3,867.
+A theory here is a set of these laws that is exactly the set of the 149 laws some magma satisfies. Of the 3,867 closed sets, 3,763 are known to be theories: every law outside the set fails in a known magma satisfying the set. The other 104 are the closures of the open premises, so the number of theories is between 3,763 and 3,867. For finite magmas the number is exactly 3,755: see [The finite case](../README.md#the-finite-case).
 
 ## Lean
 

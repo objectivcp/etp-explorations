@@ -49,6 +49,8 @@ data/<case study>/
   free_magmas.json      OneVariable, CommutativeSemigroup5 and Order3 only
   large_magmas.py, zulip_magmas.json, finite/
                         Order3 only, see Open implications
+  finite_models.json, finite_models.py
+                        Order3 only, see The finite case
 open_questions/         the open implications of Order3
 ExplorationLaws.lean    the 2,630 laws the ETP does not declare: equation N := ...
 <CaseStudy>.lean, <CaseStudy>/
@@ -165,6 +167,22 @@ python3 data/order3/large_magmas.py data/order3/laws.txt
 ```
 
 **Finite magmas.** `data/order3/finite` has the problems, in TPTP format, by which Vampire proves that the open implications hold in finite magmas.
+
+## The finite case
+
+`data/order3/finite_models.json` has 404 finite magmas that settle every implication between the 149 laws of `Order3` in finite magmas. An implication either fails in one of these magmas or its opposite, or follows from `implications.json` and 23 implications that hold in finite magmas only, with their duals. So exactly 3,755 sets of these laws are the set of laws satisfied by some finite magma.
+
+- **Size.** No such collection has fewer magmas, counting a magma and its opposite as one. Each magma is the smallest we know with its set of laws; 363 have at most 16 elements.
+- **Sources.** 53 magmas come from the Zulip topic, posted by Pace Nielsen (29), Bruno Le Floch (18) and Bernhard Reinke (6); each has its date and message number. 74 are in the ETP's data files, and the exploration found the other 277.
+- **Constructions.** Eight magmas have no table. `large_magmas.py` builds five. The other three have 5^5, 5^5 and 5^10 elements and are given by the cycles of a permutation of differences. They are projections, found by us, of magmas with 5^6, 5^6 and 5^12 elements that Pace Nielsen posted; he also [reported](https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/Conjunctions.20of.20rules.20with.20three.20or.20fewer.20operations/near/621021129) versions of the smaller sizes, found by Aristotle, but did not post them.
+- **Finite-only implications.** Each has the source of its proof: the ETP (3), the Zulip topic (2) or a problem in `data/order3/finite` (18).
+- **Lean.** 368 of the magmas are in Lean; `lean` gives the name.
+
+The script checks the laws of every magma, that the collection is complete, and that no magma can be left out. It takes the implications as given. It needs only Python and runs in about a minute:
+
+```
+python3 data/order3/finite_models.py
+```
 
 ## License
 
