@@ -184,6 +184,10 @@ The script checks the laws of every magma, that the collection is complete, and 
 python3 data/order3/finite_models.py
 ```
 
+## Use of AI
+
+The scripts behind these results and much of the text were written with [Claude](https://claude.com/claude-code) (Anthropic), under the author's direction. Lean checks the implications and the magmas, except where this page says otherwise.
+
 ## License
 
 [Apache 2.0](LICENSE), as the ETP.
