@@ -12,7 +12,7 @@ Laws are numbered and written as in the ETP. Numbers above 4694 follow the ETP's
 | Case study | Laws | Assumed | Implications | New to the ETP | Magmas |
 |---|---|---|---|---|---|
 | `Order2` | 24 | — | 69 | 49 | 30 |
-| `Order3` | 149 | — | 1,867 | 1,725 | 705 finite, 181 free |
+| `Order3` | 149 | — | 1,867 | 1,725 | 725 finite, 181 free |
 | `OneVariable` | 31 | — | 99 | 92 | 1,672 finite, 3,858 free |
 | `Semigroup4` | 248 | associativity (E4512) | 621 | 349 | 77 |
 | `CommutativeSemigroup5` | 160 | associativity, commutativity (E4512, E43) | 201 | 190 | 17 |
@@ -21,7 +21,7 @@ Laws are numbered and written as in the ETP. Numbers above 4694 follow the ETP's
 Implications are counted with their duals.
 
 - **`Order2`:** laws of order at most 2. Equivalent laws are grouped into classes, and one law per class is kept, except for the class of E14 and its dual E29, which keeps both. The set is closed under duality.
-- **`Order3`:** laws of order at most 3. One law per ETP class is kept, except for three classes that keep a law and its dual: E14 and E29, E66 and E281, E332 and E387. So there are 149 laws for 146 classes. The set is closed under duality. The exploration is not finished: see [Open questions](#open-questions).
+- **`Order3`:** laws of order at most 3. One law per ETP class is kept, except for three classes that keep a law and its dual: E14 and E29, E66 and E281, E332 and E387. So there are 149 laws for 146 classes. The set is closed under duality. Not all implications between them are decided: see [Open implications](#open-implications).
 - **`OneVariable`:** all one-variable laws of order at most 4.
 - **`Semigroup4`:** laws of order at most 4, up to equivalence for semigroups. The set has three parts:
   - the first law of each ETP class of the 653 right-associated laws;
@@ -47,6 +47,9 @@ data/<case study>/
   implications.json     the same, as {name, premise, conclusion, source, origin, new}
   magmas.txt            the magmas: Table, Satisfies, Refutes
   free_magmas.json      OneVariable, CommutativeSemigroup5 and Order3 only
+  large_magmas.py, zulip_magmas.json, finite/
+                        Order3 only, see Open implications
+open_questions/         the open implications of Order3
 ExplorationLaws.lean    the 2,630 laws the ETP does not declare: equation N := ...
 <CaseStudy>.lean, <CaseStudy>/
                         one Lean library per case study, in its own namespace
@@ -112,7 +115,7 @@ lake build Semigroup5
 
 That the Lean statements give exactly the result is checked by `verify.py --lean` in conceptual-exploration.
 
-For `Order3`, every implication P ⇒ a between its laws, with a single law a as conclusion, is proved, refuted by a magma, or open. If it is open, [`open_questions/order3_open_implications.md`](open_questions/order3_open_implications.md) lists R ⇒ a or its dual, for a premise R that P implies, and that implies P, by the proved implications. So deciding the implications listed there would decide every implication between these laws. Some refutations need a free magma (see below). `verify.py --lean --free-rows --open` checks this.
+For `Order3`, every implication P ⇒ a between its laws, with a single law a as conclusion, is proved, refuted by a magma, or open. If it is open, [`open_questions/order3_open_implications.md`](open_questions/order3_open_implications.md) lists R ⇒ a or its dual, for a premise R that P implies, and that implies P, by the proved implications. So deciding the implications listed there would decide every implication between these laws. Some refutations need a free magma or one of five large finite magmas, which are not in Lean (see below). `verify.py --lean --free-rows --open` checks this.
 
 **Axioms:**
 - The implication theorems use no axioms.
@@ -140,7 +143,7 @@ For `Order3`, every implication P ⇒ a between its laws, with a single law a as
 
 Of these 201 rows, 82 refute an implication that no finite magma of the result refutes.
 
-- **Stand-ins.** The other 119 rows are no longer needed: finite stand-ins found by Mace4 refute everything those rows refuted that no other finite magma does. 61 of the 705 magmas are such stand-ins, and they are in Lean like the other magmas.
+- **Stand-ins.** The other 119 rows are no longer needed: finite stand-ins found by Mace4 refute everything those rows refuted that no other finite magma does. 61 of the 725 magmas are such stand-ins, and they are in Lean like the other magmas.
 - **Rewrite systems.** In `free_magmas.json`, 169 of the free magmas have a convergent rewrite system and its termination order:
   - `kbo`: the Knuth–Bendix order with all weights 1;
   - `lpo` or `lpo-rl`: the lexicographic path order, comparing the two arguments left to right or right to left.
@@ -148,9 +151,20 @@ Of these 201 rows, 82 refute an implication that no finite magma of the result r
 - **What is left.** Every refutation that only these rows give is certified by a rewrite system or comes from the ETP.
 - These rows are not in Lean.
 
-## Open questions
+## Open implications
 
-[`open_questions/order3.md`](open_questions/order3.md): the implications between the 149 laws of order at most 3 that the exploration could not decide, with what was tried on each. The laws represent the 146 ETP classes of these laws. [`open_questions/order3_open_implications.md`](open_questions/order3_open_implications.md) lists all its open implications with a single law as conclusion, by premise, up to duality, and [`open_questions/order3_open_implications.json`](open_questions/order3_open_implications.json) all of them as data. This exploration is not finished. Its implications and magmas are in Lean as `Order3`, and the open questions are what it leaves undecided.
+The implications between the 149 laws of `Order3` that are neither proved nor refuted: 2,018 with a single law as conclusion, with 53 different premises up to duality. All of them hold in every finite magma. Infinite countermodels to 37 of them would, with their opposites, refute all the others.
+
+- [`open_questions/order3.md`](open_questions/order3.md): these 37, the 53 premises, what was tried, and a comparison with the ETP Zulip topic [Conjunctions of rules with three or fewer operations](https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/Conjunctions.20of.20rules.20with.20three.20or.20fewer.20operations).
+- [`open_questions/order3_open_implications.md`](open_questions/order3_open_implications.md): all open laws of each premise; [`open_questions/order3_open_implications.json`](open_questions/order3_open_implications.json): the same as data.
+
+**Magmas from the Zulip topic.** 22 magmas posted there by Pace Nielsen, Bernhard Reinke and Bruno Le Floch refute 852 implications that the exploration had left open. `data/order3/zulip_magmas.json` says who posted each and which laws it satisfies. The 17 of size at most 243 are in `magmas.txt` and in Lean like the other magmas. The other five have sizes from 337 to 5,209 and are not in Lean; `large_magmas.py` builds them and checks their laws by brute force:
+
+```
+python3 data/order3/large_magmas.py data/order3/laws.txt
+```
+
+**Finite magmas.** `data/order3/finite` has the problems, in TPTP format, by which Vampire proves that the open implications hold in finite magmas.
 
 ## License
 

@@ -20,3 +20,8 @@ import Order3.MagmaTables
 import Order3.MagmaParts0
 import Order3.Magmas0
 import Order3.Magmas1
+import Order3.Magmas2
+import Order3.Magmas3
+import Order3.Magmas4
+import Order3.Magmas5
+import Order3.Magmas6
