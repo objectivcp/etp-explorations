@@ -409,7 +409,7 @@
 {"premise":[65],"conclusion":[359],"proof":"ETP: Finite.Equation65_implies_Equation359"},
 {"premise":[73],"conclusion":[229],"proof":"ETP: Finite.Equation73_implies_Equation229"},
 {"premise":[118],"conclusion":[274],"proof":"ETP: Finite.Equation118_implies_Equation274"},
-{"premise":[166,167],"conclusion":[152],"proof":"Pace Nielsen, 2026-07-23: https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/Conjunctions.20of.20rules.20with.20three.20or.20fewer.20operations/near/612407662"},
+{"premise":[166,167],"conclusion":[152],"proof":"Pace Nielsen, 2026-07-23: https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/Conjunctions.20of.20rules.20with.20three.20or.20fewer.20operations/near/612407662; in Lean by Aristotle, posted by Vlad Tsyrklevich: https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/Conjunctions.20of.20rules.20with.20three.20or.20fewer.20operations/near/612417284"},
 {"premise":[101,105,206],"conclusion":[4],"proof":"Vampire: finite/101_105_206__4.p"},
 {"premise":[101,159,206],"conclusion":[4],"proof":"Vampire: finite/101_159_206__4.p"},
 {"premise":[105,159,206],"conclusion":[53],"proof":"Vampire: finite/105_159_206__53.p"},
